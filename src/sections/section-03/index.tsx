@@ -4,11 +4,13 @@ import type {Section} from '../../shared/contract';
 import {Backdrop} from './Backdrop';
 import {Finale} from './Finale';
 import {GitScene} from './GitScene';
-import {Interview} from './Interview';
+import {Interview, interviewCue} from './Interview';
 import {Intro} from './Intro';
 import {Network} from './Network';
 import {Callouts, Rail} from './Rail';
 import {C, SANS} from './palette';
+
+export {interviewCue};
 
 /**
  * Everything is a pure function of the section-local frame:
@@ -38,5 +40,5 @@ export default {
   title: 'The Birth of Git',
   durationInFrames: 1080,
   Component: Scene,
-  pauseFrames: [270, 660, 870],
+  pauseFrames: [270, 660, interviewCue.pauseFrame],
 } satisfies Section;

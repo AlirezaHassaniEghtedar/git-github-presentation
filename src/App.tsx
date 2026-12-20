@@ -1,6 +1,7 @@
 import {memo, useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject} from 'react';
 import {createPortal} from 'react-dom';
 import {Player, type CallbackListener, type PlayerRef} from '@remotion/player';
+import {InterviewLink} from './player/InterviewLink';
 import {PlayerControls, SectionList, type ScaleMode} from './player/PlayerControls';
 import {useOverlay} from './player/useOverlay';
 import {usePresenter} from './player/usePresenter';
@@ -11,14 +12,10 @@ const stageStyle = {'--video-ratio': WIDTH / HEIGHT} as CSSProperties;
 const playerStyle = {width: '100%', height: '100%'};
 
 const Video = memo(function Video({player}: {player: RefObject<PlayerRef | null>}) {
-  return <div className="screen">
-    <div className="video">
-      <Player ref={player} component={Presentation} durationInFrames={totalFrames}
-        compositionWidth={WIDTH} compositionHeight={HEIGHT} fps={FPS} style={playerStyle}
-        controls={false} clickToPlay={false} spaceKeyToPlayOrPause={false}
-        moveToBeginningWhenEnded={false} />
-    </div>
-  </div>;
+  return <Player ref={player} component={Presentation} durationInFrames={totalFrames}
+    compositionWidth={WIDTH} compositionHeight={HEIGHT} fps={FPS} style={playerStyle}
+    controls={false} clickToPlay={false} spaceKeyToPlayOrPause={false}
+    moveToBeginningWhenEnded={false} />;
 });
 
 export function App() {
@@ -155,6 +152,7 @@ export function App() {
       automatic.current = enabled;
       setAutoPause(enabled);
     }} />;
+  const interviewLink = <InterviewLink section={timeline[active]} frame={frame} onPause={scrub} />;
   const message = presenter.message || fullscreenMessage;
 
   return <main>
@@ -166,7 +164,12 @@ export function App() {
       <SectionList active={active} onJump={jump} />
       <div className="stage" ref={stage} style={stageStyle} data-scale={scale}
         data-idle={full && overlay.idle} {...overlay.stageEvents}>
-        <Video player={player} />
+        <div className="screen">
+          <div className="video">
+            <Video player={player} />
+            {interviewLink}
+          </div>
+        </div>
         <div className="reveal-edge" aria-hidden="true" onPointerEnter={overlay.wake} />
         <div className="overlay-bounds">
           <div className="control overlay" data-floating={floating && !presenter.popup}
@@ -202,6 +205,7 @@ export function App() {
         ? 'Video is fullscreen.'
         : 'Move this window to your second screen, then press F in the video window.')}</p>
       <div className="control">{controls}</div>
+      {interviewLink}
       <SectionList active={active} onJump={jump} />
     </div>, presenter.popup.container)}
   </main>;
