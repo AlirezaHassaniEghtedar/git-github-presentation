@@ -15,13 +15,13 @@ export const SectionList = memo(function SectionList({active, onJump}: {
   active: number;
   onJump: (index: number) => void;
 }) {
-  return <aside aria-label="Sections">
+  return <aside className="section-list" aria-label="Sections">
     <h2>Sections</h2>
     {timeline.map((section, index) => <button key={section.id} type="button"
       className={active === index ? 'chapter active' : 'chapter'}
       aria-current={active === index ? 'step' : undefined} onClick={() => onJump(index)}>
       <span className="num">{String(index + 1).padStart(2, '0')}</span>
-      <span>{section.title}</span>
+      <span className="chapter-title">{section.title}</span>
       <span className="duration">{clock(section.durationInFrames)}</span>
     </button>)}
   </aside>;
@@ -58,12 +58,20 @@ export function PlayerControls({
     <div className="transport">
       <div className="transport-buttons" role="group" aria-label="Playback">
         <button type="button" aria-label="Previous section" title="Previous section (↑)"
-          onClick={() => onJump(active - 1)} disabled={active === 0}>⏮</button>
+          onClick={() => onJump(active - 1)} disabled={active === 0}>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M2 2h2v12H2zM14 2v12L5 8z" />
+          </svg>
+        </button>
         <button type="button" aria-label="Back five seconds" onClick={() => onSkip(-5)}>−5s</button>
         <button type="button" className="primary" onClick={onToggle}>{playing ? 'Pause' : 'Play'}</button>
         <button type="button" aria-label="Forward five seconds" onClick={() => onSkip(5)}>+5s</button>
         <button type="button" aria-label="Next section" title="Next section (↓)"
-          onClick={() => onJump(active + 1)} disabled={active === timeline.length - 1}>⏭</button>
+          onClick={() => onJump(active + 1)} disabled={active === timeline.length - 1}>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M12 2h2v12h-2zM2 2l9 6-9 6z" />
+          </svg>
+        </button>
         <button type="button" onClick={() => onJump(active)}>Restart section</button>
       </div>
       <div className="view-settings">

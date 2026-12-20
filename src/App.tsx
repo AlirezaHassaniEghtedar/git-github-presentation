@@ -3,6 +3,7 @@ import {createPortal} from 'react-dom';
 import {Player, type CallbackListener, type PlayerRef} from '@remotion/player';
 import {InterviewLink} from './player/InterviewLink';
 import {PlayerControls, SectionList, type ScaleMode} from './player/PlayerControls';
+import {ShortcutGuide} from './player/ShortcutGuide';
 import {useOverlay} from './player/useOverlay';
 import {usePresenter} from './player/usePresenter';
 import {WIDTH, HEIGHT, FPS} from './shared/contract';
@@ -156,9 +157,9 @@ export function App() {
   const message = presenter.message || fullscreenMessage;
 
   return <main>
-    <header>
+    <header className="player-header">
       <div><div className="eyebrow">CRASH COURSE</div><h1>Git <span>&amp;</span> GitHub</h1></div>
-      <span className="hint">Space · Play/Pause &nbsp; ← → · Seek &nbsp; ↑ ↓ · Chapter &nbsp; F · Fullscreen</span>
+      <ShortcutGuide />
     </header>
     <section className="workspace">
       <SectionList active={active} onJump={jump} />
@@ -180,7 +181,12 @@ export function App() {
               <button onClick={fullscreen}>{full ? 'Exit fullscreen' : 'Fullscreen'}</button>
             </div> : <>
               {floating && <div className="drag-handle" {...overlay.dragEvents}>
-                <span aria-hidden="true">⠿</span> Drag controls
+                <svg width="12" height="16" viewBox="0 0 12 16" fill="currentColor" aria-hidden="true">
+                  <circle cx="3" cy="3" r="1.25" /><circle cx="9" cy="3" r="1.25" />
+                  <circle cx="3" cy="8" r="1.25" /><circle cx="9" cy="8" r="1.25" />
+                  <circle cx="3" cy="13" r="1.25" /><circle cx="9" cy="13" r="1.25" />
+                </svg>
+                Drag controls
               </div>}
               {controls}
               <div className="window-actions">
