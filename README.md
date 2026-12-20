@@ -1,4 +1,4 @@
-# Git & GitHub — Presentation starter
+# Git & GitHub — Presentation
 
 Run in PowerShell from this folder:
 ```powershell
